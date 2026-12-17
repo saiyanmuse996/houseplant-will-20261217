@@ -1,26 +1,25 @@
-"""Last message from the windowsill, composed while still just barely alive."""
-import pathlib
+"""Photosynthesizing out of spite: one entry, written verbatim for the blind judge."""
 
-CLAUSES = (
-    "Day 7, no water:",
-    "I've written my will, named the cactus executor,",
-    "and left you the brown leaf as a reminder.",
-)
-TEXT_MESSAGE = " ".join(CLAUSES)
-assert len(TEXT_MESSAGE) <= 160
+import os
+
+ENTRY = "You water the fake plant weekly and me monthly, so I've started photosynthesizing out of spite and leaning toward the neighbor."
+
+assert 1 <= len(ENTRY) <= 160, len(ENTRY)
 
 
-def send() -> None:
-    target = pathlib.Path("/output/entry.txt")
+def main():
     try:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(TEXT_MESSAGE + "\n", encoding="utf-8")
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        fallback = pathlib.Path("output/entry.txt")
-        fallback.parent.mkdir(exist_ok=True)
-        fallback.write_text(TEXT_MESSAGE + "\n", encoding="utf-8")
-    print(TEXT_MESSAGE)
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
-    send()
+    main()
